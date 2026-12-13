@@ -1,0 +1,6 @@
+# Search engines and AI assistants are welcome to read and cite this site.
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+
+Sitemap: https://houstonsuburbsliving.com/sitemap-index.xml

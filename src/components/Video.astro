@@ -1,0 +1,47 @@
+---
+// A YouTube video that loads only when tapped, so pages stay fast.
+import type { Video } from '../data/videos';
+interface Props { video: Video; showText?: boolean }
+const { video, showText = true } = Astro.props;
+const thumb = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+---
+<article class="vid">
+  <div class="frame" data-id={video.id}>
+    <button type="button" aria-label={`Play video: ${video.title}`}>
+      <img src={thumb} alt="" loading="lazy" width="480" height="360" />
+      <span class="play" aria-hidden="true"></span>
+    </button>
+  </div>
+  {showText && (
+    <div class="txt">
+      <h3><a href={`https://www.youtube.com/watch?v=${video.id}`}>{video.title}</a></h3>
+      {video.description && <p>{video.description.length > 190 ? video.description.slice(0, 187).replace(/\s+\S*$/, '') + '…' : video.description}</p>}
+    </div>
+  )}
+</article>
+<style>
+  .vid { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .frame { aspect-ratio: 16 / 9; background: var(--emerald); position: relative; }
+  .frame button { all: unset; cursor: pointer; display: block; width: 100%; height: 100%; position: relative; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+  .play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: var(--gold-grad); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+  .play::after { content: ''; position: absolute; left: 26px; top: 20px; border-left: 18px solid #1b1a14; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .txt { padding: 18px 20px 22px; }
+  .txt h3 { font-size: 19px; margin-bottom: 8px; }
+  .txt h3 a { color: var(--ink); text-decoration: none; }
+  .txt p { font-size: 14px; color: var(--muted); margin: 0; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.frame[data-id]').forEach((f) => {
+    f.querySelector('button')?.addEventListener('click', () => {
+      const i = document.createElement('iframe');
+      i.src = `https://www.youtube-nocookie.com/embed/${f.dataset.id}?autoplay=1&rel=0`;
+      i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      i.allowFullscreen = true;
+      i.title = f.querySelector('button')?.getAttribute('aria-label') ?? 'YouTube video';
+      f.replaceChildren(i);
+    });
+  });
+</script>

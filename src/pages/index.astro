@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { towns } from '../data/neighborhoods';
+import { videos, overviewId } from '../data/videos';
+import { videoLd } from '../data/schema';
+import { site, tel } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const overview = videos.find((v) => v.id === overviewId) ?? videos[0];
+const latest = videos.filter((v) => v.id !== overview?.id).slice(0, 3);
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const a = site.agent;
+---
+<Base jsonLd={overview ? [videoLd(overview)] : []}>
+  <section class="band dark hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">The Woodlands · Magnolia · Montgomery · Conroe, Texas</p>
+        <h1>Find Where You Fit North of Houston.</h1>
+        <p class="sub">Model home tours, honest neighborhood breakdowns and free relocation guides from a local Realtor who moved her own family here in 2022.</p>
+        <div class="btn-row">
+          <a class="btn" href="/find-your-fit/">Take the 60-Second Quiz</a>
+          <a class="btn ghost" href="/neighborhoods/">Get the Free Guides</a>
+        </div>
+      </div>
+      <img class="portrait" src={a.photo} alt="Felisha Hennessey, Realtor in The Woodlands, TX" width="533" height="800" />
+    </div>
+  </section>
+
+  <section class="band" id="guides">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2>Free Relocation Guides</h2>
+      <p class="lede">Everything I wish I’d had when I moved my family here from Southern California: where to live, what it really costs, and the honest pros and cons.</p>
+      <div class="grid">
+        {towns.map((t, i) => (
+          <a class="card" href={`/neighborhoods/${t.slug}/`}>
+            <p class="eyebrow">{String(i + 1).padStart(2, '0')} / {t.name}</p>
+            <h3>Living in {t.name}</h3>
+            <p>{t.short}</p>
+            <span class="more">Open the guide →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band pale">
+    <div class="wrap split">
+      <div>
+        <div class="rule"></div>
+        <h2>Which town fits you?</h2>
+        <ul class="checks fits">
+          {towns.map((t) => <li><strong>{t.fitsBest}:</strong> <a href={`/neighborhoods/${t.slug}/`}>{t.name}</a></li>)}
+        </ul>
+        <p class="lede" style="margin-top:20px">Still not sure? Answer a few quick questions and I’ll match you with the towns and neighborhoods that fit your family, budget and commute.</p>
+        <a class="btn" href="/find-your-fit/">Take the 60-Second Quiz</a>
+      </div>
+      {overview && <Video video={overview} />}
+    </div>
+  </section>
+
+  <section class="band" id="tours">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2>Watch Before You Visit</h2>
+      <p class="lede">Model home tours and honest pros and cons on my YouTube channel, <a href={site.links.youtube}>Living in the Houston Suburbs</a>. New videos every Saturday.</p>
+      <div class="grid">{latest.map((v) => <Video video={v} />)}</div>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn" href="/videos/">See all tours</a>
+        <a class="btn ghost" href={site.links.youtubeSubscribe}>Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pale" id="about">
+    <div class="wrap split">
+      <img class="about-img" src={a.photo} alt="Felisha Hennessey" width="533" height="800" loading="lazy" />
+      <div>
+        <div class="rule"></div>
+        <h2>Meet Felisha</h2>
+        <p>I’m Felisha Hennessey, a Realtor with the Bridget Moore Group at CB&amp;A, Realtors. I relocated my own family from Southern California to The Woodlands in 2022, so I know what it’s like to choose a home in a city you don’t live in yet.</p>
+        <p>I serve The Woodlands, Magnolia, Montgomery and Conroe, plus Spring, Shenandoah, Tomball and Willis, and specialize in luxury, acreage, custom and executive homes, new construction, corporate relocation and commercial real estate, with $30M+ in career sales.</p>
+        <a class="btn ghost" href="/about/">More about me</a>
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="band">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2>From the Blog</h2>
+        <div class="grid">
+          {posts.map((p) => (
+            <a class="card" href={`/blog/${p.id}/`}>
+              <p class="eyebrow">{p.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</p>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
+              <span class="more">Read more →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band dark" id="contact">
+    <div class="wrap split">
+      <div>
+        <div class="rule"></div>
+        <h2>Let’s Find Your Fit</h2>
+        <p>Tell me about your move and I’ll send a personal shortlist of neighborhoods and homes, with zoned schools and total tax rates. In person or by live video tour.</p>
+        <p>Work: <a href={tel(a.phoneWork)}>{a.phoneWork}</a> · Cell: <a href={tel(a.phoneCell)}>{a.phoneCell}</a></p>
+      </div>
+      <LeadForm source="home page" />
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .hero h1 { margin-bottom: 20px; }
+  .hero .sub { font-size: 18px; max-width: 54ch; margin-bottom: 28px; }
+  .hero .btn.ghost { color: #fff; }
+  .portrait { border-radius: 200px 200px 6px 6px; border: 1px solid rgba(226, 199, 125, 0.5); padding: 10px; max-height: 560px; width: auto; justify-self: end; object-fit: cover; }
+  @media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; } .portrait { justify-self: center; max-height: 420px; } }
+  .fits { margin-bottom: 8px; }
+  .about-img { border-radius: var(--radius); max-height: 560px; width: 100%; object-fit: cover; object-position: top; }
+  .dark a:not(.btn) { color: #f3dc95; }
+</style>

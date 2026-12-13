@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import { site, tel } from '../data/site';
+import { towns } from '../data/neighborhoods';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonLd?: object[];
+  noindex?: boolean;
+}
+const { title, description = site.description, image = site.agent.photo, jsonLd = [], noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | Felisha Hennessey, Realtor` : site.title;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const imageUrl = new URL(image, site.url).href;
+const a = site.agent;
+
+// Who Felisha is, in the format Google and AI assistants read.
+const agentLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': `${site.url}/#agent`,
+  name: a.name,
+  description: site.description,
+  url: site.url,
+  image: new URL(a.photo, site.url).href,
+  telephone: '+1-' + a.phoneWork,
+  email: a.email,
+  address: { '@type': 'PostalAddress', streetAddress: a.address.street, addressLocality: a.address.city, addressRegion: a.address.region, postalCode: a.address.zip, addressCountry: 'US' },
+  areaServed: site.areasServed.map((n) => ({ '@type': 'City', name: `${n}, TX` })),
+  knowsAbout: ['Relocation to the Houston area', 'New construction homes', 'Acreage and custom homes', 'Luxury homes', 'Lake Conroe homes', 'Corporate relocation'],
+  parentOrganization: { '@type': 'RealEstateAgent', name: `${a.team} at ${a.brokerage}` },
+  sameAs: [site.links.youtube, site.links.instagram, site.links.har],
+  identifier: { '@type': 'PropertyValue', propertyID: 'Texas Real Estate Commission license', value: a.license },
+};
+const nav = [
+  { href: '/neighborhoods/', label: 'Guides' },
+  { href: '/find-your-fit/', label: 'Quiz' },
+  { href: '/videos/', label: 'Tours' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/listings/', label: 'Listings' },
+  { href: '/about/', label: 'About' },
+];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={imageUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Houston Suburbs Living blog" href="/rss.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" />
+  <script type="application/ld+json" set:html={JSON.stringify(agentLd)} />
+  {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+  <style>
+    .top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+    .brand { text-decoration: none; color: var(--emerald); line-height: 1.1; }
+    .brand b { font: 500 24px var(--serif); display: block; }
+    .brand span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .menu { display: flex; gap: 26px; align-items: center; list-style: none; margin: 0; padding: 0; }
+    .menu a { text-decoration: none; color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .menu a[aria-current] { color: var(--gold-text); }
+    .menu .btn { min-height: 40px; padding: 8px 18px; color: #1b1a14; }
+    .navtoggle { display: none; background: none; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; font: 600 13px var(--sans); }
+    @media (max-width: 980px) {
+      .navtoggle { display: block; }
+      .menu { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); padding: 8px 0 16px; }
+      .menu.open { display: flex; }
+      .menu a { display: block; padding: 12px max(5vw, 20px); }
+      .menu .btn { margin: 8px max(5vw, 20px) 0; }
+    }
+    footer { background: var(--emerald-dark); color: #b9cfc5; font-size: 14px; padding: 56px 0 32px; }
+    footer a { color: #e7d6a3; }
+    footer .cols { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 36px; }
+    footer h3 { color: #fff; font-size: 18px; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    footer .legal { border-top: 1px solid rgba(255,255,255,.12); padding-top: 20px; display: grid; gap: 8px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><b>Felisha Hennessey</b><span>Realtor · Bridget Moore Group</span></a>
+      <button class="navtoggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        <li><a class="btn" href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h3>Felisha Hennessey</h3>
+          <p>Realtor helping families relocate north of Houston. I moved my own family here from Southern California in 2022.</p>
+          <p>Work: <a href={tel(a.phoneWork)}>{a.phoneWork}</a><br />Cell: <a href={tel(a.phoneCell)}>{a.phoneCell}</a><br /><a href={`mailto:${a.email}`}>{a.email}</a></p>
+        </div>
+        <div>
+          <h3>Town guides</h3>
+          <ul>{towns.map((t) => <li><a href={`/neighborhoods/${t.slug}/`}>Living in {t.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="/find-your-fit/">Find your fit quiz</a></li>
+            <li><a href="/videos/">Video tours</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/listings/">Search homes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Follow along</h3>
+          <ul>
+            <li><a href={site.links.youtube}>YouTube: Living in the Houston Suburbs</a></li>
+            <li><a href={site.links.instagram}>Instagram: @Felisha_Hennessey</a></li>
+            <li><a href={site.links.facebookGroup}>Facebook group: Living in Houston</a></li>
+            <li><a href={site.links.har}>HAR.com profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        <p>Felisha Hennessey, Realtor, TREC License #{a.license} · {a.team} at {a.brokerage} · {a.address.street}, {a.address.city}, {a.address.region} {a.address.zip}</p>
+        <p><a href={site.links.iabs}>Texas Real Estate Commission Information About Brokerage Services</a> · <a href={site.links.consumerProtection}>Texas Real Estate Commission Consumer Protection Notice</a> · Equal Housing Opportunity</p>
+        <p>© {new Date().getFullYear()} Felisha Hennessey. School zoning, tax rates and community details change; confirm for any specific home.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const b = document.querySelector('.navtoggle');
+    const m = document.getElementById('menu');
+    b?.addEventListener('click', () => { const o = m!.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Blog: Moving to the Houston Suburbs" description="Relocation tips, new construction, property taxes, schools and neighborhood news for The Woodlands, Magnolia, Montgomery and Conroe from Realtor Felisha Hennessey.">
+  <section class="band dark">
+    <div class="wrap">
+      <p class="eyebrow">Blog</p>
+      <h1>Moving to the Houston Suburbs</h1>
+      <p class="lede" style="color:#dbe9e2">Relocation tips, new construction, taxes and schools, straight from my weekly videos.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap grid">
+      {posts.map((p) => (
+        <a class="card" href={`/blog/${p.id}/`}>
+          {p.data.youtube && <img src={`https://i.ytimg.com/vi/${p.data.youtube}/hqdefault.jpg`} alt="" loading="lazy" style="border-radius:10px;margin-bottom:16px;aspect-ratio:16/9;object-fit:cover" />}
+          <p class="eyebrow">{fmt(p.data.date)}</p>
+          <h2 style="font-size:24px">{p.data.title}</h2>
+          <p>{p.data.description}</p>
+          <span class="more">Read more →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

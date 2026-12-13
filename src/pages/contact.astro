@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site, tel } from '../data/site';
+const a = site.agent;
+---
+<Base title="Contact Felisha Hennessey" description="Moving north of Houston? Tell Felisha about your move and get a personal shortlist of neighborhoods and homes with zoned schools and total tax rates.">
+  <section class="band dark">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <p class="eyebrow">Let’s find your fit</p>
+        <h1>Tell me about your move</h1>
+        <p>I’ll send a personal shortlist of neighborhoods and homes, with zoned schools and total tax rates for each. In person or by live video tour.</p>
+        <p>Prefer to talk? Call or text.<br />Work: <a href={tel(a.phoneWork)}>{a.phoneWork}</a><br />Cell: <a href={tel(a.phoneCell)}>{a.phoneCell}</a><br /><a href={`mailto:${a.email}`}>{a.email}</a></p>
+      </div>
+      <LeadForm source="contact page" />
+    </div>
+  </section>
+</Base>
+<style>.dark a:not(.btn) { color: #f3dc95; }</style>

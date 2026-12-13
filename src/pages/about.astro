@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, tel } from '../data/site';
+const a = site.agent;
+const personLd = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage',
+  mainEntity: { '@type': 'Person', '@id': `${site.url}/#person`, name: a.name, jobTitle: 'Realtor', image: new URL(a.photo, site.url).href,
+    worksFor: { '@id': `${site.url}/#agent` }, homeLocation: { '@type': 'Place', name: 'The Woodlands, TX' }, sameAs: [site.links.youtube, site.links.instagram, site.links.har] },
+};
+---
+<Base title="About Felisha Hennessey, Realtor in The Woodlands, TX" description="Felisha Hennessey moved her own family from Southern California to The Woodlands in 2022 and now helps families relocate north of Houston. $30M+ in career sales." jsonLd={[personLd]}>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>Hi, I’m Felisha.</h1>
+        <p>I’m a Realtor with the Bridget Moore Group at CB&amp;A, Realtors. I relocated my own family from Southern California to The Woodlands in 2022, and I’m raising my kids here in Alden Bridge. So I know exactly what it’s like to choose a home in a city you don’t live in yet.</p>
+        <p>Now I help people do what I did: figure out where to land. I serve The Woodlands, Magnolia, Montgomery and Conroe, plus Spring, Shenandoah, Tomball and Willis, and specialize in luxury, acreage, custom and executive homes, new construction, corporate relocation and commercial real estate, with $30M+ in career sales.</p>
+        <p>On my YouTube channel, <a href={site.links.youtube}>Living in the Houston Suburbs</a>, I tour model homes (including which upgrades are worth the splurge and which to skip), break down villages and neighborhoods, and share the honest pros and cons nobody prints in the brochure. For the local stuff, like where to eat and what’s worth your Saturday, find me on <a href={site.links.instagram}>Instagram @Felisha_Hennessey</a>.</p>
+        <p><strong>Call or text:</strong> Work <a href={tel(a.phoneWork)}>{a.phoneWork}</a> · Cell <a href={tel(a.phoneCell)}>{a.phoneCell}</a><br /><strong>Email:</strong> <a href={`mailto:${a.email}`}>{a.email}</a></p>
+        <div class="btn-row"><a class="btn" href="/contact/">Let’s talk about your move</a><a class="btn ghost" href={site.links.har}>My HAR.com profile</a></div>
+      </div>
+      <img src={a.photo} alt="Felisha Hennessey, Realtor" width="533" height="800" style="border-radius:var(--radius);max-height:640px;width:100%;object-fit:cover;object-position:top" />
+    </div>
+  </section>
+</Base>

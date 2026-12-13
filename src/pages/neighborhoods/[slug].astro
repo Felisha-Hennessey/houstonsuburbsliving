@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Video from '../../components/Video.astro';
+import Faq from '../../components/Faq.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import WoodlandsExtras from '../../components/WoodlandsExtras.astro';
+import { towns, type Town } from '../../data/neighborhoods';
+import { videosFor } from '../../data/videos';
+import { videoLd, faqLd, crumbsLd } from '../../data/schema';
+
+export function getStaticPaths() {
+  return towns.map((town) => ({ params: { slug: town.slug }, props: { town } }));
+}
+const { town } = Astro.props as { town: Town };
+const vids = videosFor(town.slug);
+const others = towns.filter((t) => t.slug !== town.slug);
+const ld = [
+  faqLd(town.faqs),
+  crumbsLd([['Home', '/'], ['Neighborhood guides', '/neighborhoods/'], [`Living in ${town.name}`, `/neighborhoods/${town.slug}/`]]),
+  ...vids.map(videoLd),
+];
+---
+<Base title={`Living in ${town.name}, TX: Relocation Guide`} description={town.metaDescription} jsonLd={ld}>
+  <section class="band dark">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a> / <a href="/neighborhoods/">Guides</a> / {town.name}</p>
+      <p class="eyebrow">Relocation guide</p>
+      <h1>Living in {town.name}, Texas</h1>
+      <p class="lede" style="color:#dbe9e2">{town.short} Best for: {town.fitsBest.toLowerCase()}.</p>
+      <div class="btn-row"><a class="btn" href="#shortlist">Get my {town.name} shortlist</a><a class="btn ghost" style="color:#fff" href="/find-your-fit/">Take the quiz</a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="rule"></div>
+        <h2>What to know about {town.name}</h2>
+        {town.intro.map((p) => <p>{p}</p>)}
+      </div>
+      {vids[0] && <Video video={vids[0]} />}
+    </div>
+  </section>
+
+  <section class="band pale">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2>My 3 favorite things about {town.name}</h2>
+      <div class="grid">
+        {town.favorites.map((f, i) => (
+          <div class="card"><p class="eyebrow">0{i + 1}</p><h3>{f.title}</h3><p>{f.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {town.slug === 'the-woodlands' && <WoodlandsExtras />}
+
+  <section class="band">
+    <div class="wrap facts">
+      {town.communityTypes && (
+        <div><h3>Types of communities</h3><ul class="checks">{town.communityTypes.map((c) => <li>{c}</li>)}</ul></div>
+      )}
+      {town.thingsToDo && (
+        <div><h3>Things to do</h3><ul class="checks">{town.thingsToDo.map((c) => <li>{c}</li>)}</ul></div>
+      )}
+      <div><h3>Schools</h3><p>{town.schools}</p></div>
+      <div><h3>The honest cons</h3><ul class="checks cons">{town.cons.map((c) => <li>{c}</li>)}</ul></div>
+    </div>
+  </section>
+
+  {town.communities && (
+    <section class="band pale">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2>Communities I tour often</h2>
+        <div class="grid">{town.communities.map((c) => <div class="card"><h3>{c.name}</h3><p>{c.body}</p></div>)}</div>
+      </div>
+    </section>
+  )}
+
+  {vids.length > 1 && (
+    <section class="band">
+      <div class="wrap">
+        <div class="rule"></div>
+        <h2>{town.name} video tours</h2>
+        <div class="grid">{vids.slice(1).map((v) => <Video video={v} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="band pale">
+    <div class="wrap" style="max-width:860px">
+      <div class="rule"></div>
+      <h2>{town.name} FAQ</h2>
+      <Faq faqs={town.faqs} />
+    </div>
+  </section>
+
+  <section class="band dark" id="shortlist">
+    <div class="wrap split">
+      <div>
+        <div class="rule"></div>
+        <h2>Get your personal {town.name} shortlist</h2>
+        <p>Tell me about your move and I’ll send neighborhoods and homes that fit, with zoned schools and total tax rates for each.</p>
+        <p class="small" style="color:#b9cfc5">Also exploring: {others.map((t, i) => <><a href={`/neighborhoods/${t.slug}/`}>{t.name}</a>{i < others.length - 1 ? ' · ' : ''}</>)}</p>
+      </div>
+      <LeadForm source={`${town.name} guide`} town={town.slug} />
+    </div>
+  </section>
+</Base>
+<style>
+  .facts { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .facts p { color: var(--muted); }
+  .dark a:not(.btn) { color: #f3dc95; }
+</style>

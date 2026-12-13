@@ -1,0 +1,60 @@
+---
+// The "Get my personal shortlist" form. Submissions go to Netlify Forms, which emails
+// each lead to Felisha and (once connected) sends it on to HubSpot.
+import { towns } from '../data/neighborhoods';
+interface Props { source?: string; town?: string; heading?: string }
+const { source = 'website', town, heading } = Astro.props;
+---
+<form class="lead" name="shortlist" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company">
+  <input type="hidden" name="form-name" value="shortlist" />
+  <input type="hidden" name="source" value={source} />
+  <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+  {heading && <h3>{heading}</h3>}
+  <div class="row">
+    <label>First name<input name="first_name" autocomplete="given-name" required /></label>
+    <label>Last name<input name="last_name" autocomplete="family-name" /></label>
+  </div>
+  <div class="row">
+    <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+  </div>
+  <div class="row">
+    <label>Moving from<input name="moving_from" placeholder="City, state" /></label>
+    <label>When are you moving?
+      <select name="timeline">
+        <option value="">Choose one</option>
+        <option>In the next 3 months</option>
+        <option>3 to 6 months</option>
+        <option>6 to 12 months</option>
+        <option>Just exploring</option>
+      </select>
+    </label>
+  </div>
+  <fieldset>
+    <legend>Towns you're curious about</legend>
+    <div class="chips">
+      {towns.map((t) => <label class="chip"><input type="checkbox" name="towns" value={t.name} checked={t.slug === town} /> {t.name}</label>)}
+      <label class="chip"><input type="checkbox" name="towns" value="Not sure yet" /> Not sure yet</label>
+    </div>
+  </fieldset>
+  <label>Tell me about your move<textarea name="message" rows="4" placeholder="Budget, must-haves, where you'll work, kids' ages, anything"></textarea></label>
+  <button class="btn" type="submit">Get My Personal Shortlist</button>
+  <p class="small">I’ll reply personally, usually the same day. No spam, ever.</p>
+</form>
+<style>
+  .lead { display: grid; gap: 16px; background: #fff; color: var(--ink); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(9, 44, 35, 0.12); }
+  .lead h3 { margin: 0; }
+  .row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  input, select, textarea { font: 400 16px var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 2px solid var(--gold-light); }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .chip input { width: auto; margin: 0; accent-color: var(--emerald); }
+  .chip:has(input:checked) { border-color: var(--emerald); background: var(--pale); }
+  .hp { position: absolute; left: -9999px; }
+  .lead .small { margin: 0; color: var(--muted); }
+</style>

@@ -1,0 +1,123 @@
+---
+// The Woodlands village-by-village guide, costs and 90-day checklist (from Felisha's Woodlands Welcome Guide).
+const villages = [
+  { n: 'Grogan’s Mill', y: '1974', d: 'The original village near the front of The Woodlands, with mature trees and homes with character.', t: 'The Woodlands Resort is here, and it’s fun for the whole family: the lazy river, the slides, s’mores. Put it on your list even if you don’t live here.' },
+  { n: 'Panther Creek', y: '1977', d: 'Older homes close to Town Center, Market Street and The Waterway.', t: 'Homes from this era have more character and differentiation house to house. A 1977 home and a 1999 home are very different purchases.' },
+  { n: 'Cochran’s Crossing', y: '1983', d: 'Spans two high school paths, College Park HS and The Woodlands HS, depending on the street.', t: 'Trader Joe’s and Sprouts are nearby, and both matter to me. If they’re part of your weekly routine, look here.' },
+  { n: 'Indian Springs', y: 'Early 1980s', d: 'One of the smallest villages, quiet and tucked in.', t: 'Same perk as Cochran’s Crossing: Trader Joe’s and Sprouts close by. From my house in Alden Bridge, it’s about 10 minutes.' },
+  { n: 'Alden Bridge', y: '1994', d: 'One of the largest villages. SH 242 roughly splits it: the east side generally feeds College Park HS, the west side mostly The Woodlands HS.', t: 'This is my village. I’m about 5 minutes from Magnolia and about 15 from Market Street and The Waterway.' },
+  { n: 'Sterling Ridge', y: '1999', d: 'Mostly Conroe ISD; part of the village, including May Valley, is Magnolia ISD.', t: 'Newer homes are the draw, plus the YMCA, the library and the shopping corridor. If you want The Woodlands HS, check the exact address.' },
+  { n: 'College Park', y: 'About 2000', d: 'The only village east of I-45, including Harper’s Landing. Zoned to College Park HS.', t: 'It feels a little separate from the rest of The Woodlands, but it’s more entry-level friendly on price, with easy I-45 access.' },
+  { n: 'Creekside Park', y: '2007', d: 'The newest village and the only one in Harris County and Tomball ISD.', t: 'The town center is fun and full of life, with green space for the kids. Rob Fleming Park is a highlight.' },
+  { n: 'Carlton Woods', y: '2000', d: 'Gated, with golf, in two sections near Sterling Ridge and Creekside Park. Schools depend on the section.', t: 'A little bit of luxury inside The Woodlands. Confirm which section a home is in before you fall for it.' },
+];
+const steps = [
+  ['Get pre-approved', 'Before you visit, so you can act fast on the right home.'],
+  ['Narrow to 2–3 villages', 'Take the 60-second quiz, read my village takes and watch the videos.'],
+  ['Scouting trip or live video tours', 'Tour homes, drive your commute at rush hour, and visit the schools.'],
+  ['Confirm schools, total tax rate and electric provider', 'For every home you’re serious about.'],
+  ['Go under contract and inspect', 'Schedule inspections right away, inside the option period.'],
+  ['Close at the title company', 'Many relocation buyers sign remotely.'],
+  ['Register your vehicles', 'Within 30 days of moving to Texas.'],
+  ['Get your Texas driver license', 'Within 90 days of moving, after you register your vehicle.'],
+  ['File your homestead exemption', 'After you move in, to lower your taxable value.'],
+];
+---
+<section class="band" id="villages">
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>The villages, with my honest take</h2>
+    <p class="lede">Each village has its own shopping, parks, pools and school zoning. Here’s what you need to know about each one, and what I really think.</p>
+    <div class="grid villages">
+      {villages.map((v) => (
+        <div class="card">
+          <h3>{v.n} <span class="yr">Opened {v.y}</span></h3>
+          <p>{v.d}</p>
+          <p class="take"><strong>My take:</strong> {v.t}</p>
+        </div>
+      ))}
+    </div>
+    <p class="small" style="margin-top:16px">School zoning changes and can split one village by street. I confirm the zoned schools for every home before we tour it.</p>
+  </div>
+</section>
+
+<section class="band pale" id="costs">
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>What a home here really costs</h2>
+    <p class="lede">Texas has no state income tax, so local property taxes do more of the work. Your rate stacks several pieces, and two homes a mile apart can have very different bills.</p>
+    <div class="grid">
+      <div class="card"><h3>County</h3><p>Montgomery County for most villages; Harris County for Creekside Park.</p></div>
+      <div class="card"><h3>School district</h3><p>Conroe ISD for most homes, Tomball ISD in Creekside Park, Magnolia ISD in part of Sterling Ridge.</p></div>
+      <div class="card"><h3>The Township</h3><p>Pays for parks, pools, pathways and community services.</p></div>
+      <div class="card"><h3>MUD</h3><p>A Municipal Utility District that funds water and sewer. Rates vary by area and can drop as bonds are paid off.</p></div>
+    </div>
+    <p class="rulebox"><strong>My rule:</strong> compare the total tax rate on every home, not just the price. Add HOA dues, and file your homestead exemption after you move in.</p>
+    <div class="grid" style="margin-top:32px">
+      <div>
+        <h3>Electricity depends on your street</h3>
+        <p>Part of The Woodlands is served by Entergy, which is regulated, so you can’t choose your provider. The rest is CenterPoint territory, where you pick your own retail electric company. I check this for every home before you buy.</p>
+        <p class="small">Source: <a href="https://www.thewoodlandstownship-tx.gov/Community/Utilities">The Woodlands Township: Utilities</a></p>
+      </div>
+      <div>
+        <h3>What newcomers get wrong</h3>
+        <ul class="checks cons">
+          <li>Comparing list prices instead of the total monthly cost</li>
+          <li>Assuming every Woodlands address goes to the same schools</li>
+          <li>Testing the commute on a Saturday instead of at rush hour</li>
+          <li>Forgetting Township and HOA rules on paint, fences and additions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="first-90-days">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <div class="rule"></div>
+      <h2>Your first 90 days</h2>
+      <p class="prog"><span id="pc">0 of {steps.length} done</span><span class="bar"><i id="pb"></i></span></p>
+      <ul class="steps" id="steps">
+        {steps.map(([t, d], i) => (
+          <li><label><input type="checkbox" data-i={i} /><span><strong>{t}</strong><small>{d}</small></span></label></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3>Good to know</h3>
+      <p>Texas contracts include an option period, a short window to inspect and negotiate, so I schedule inspections the day we go under contract.</p>
+      <p>Closings happen at a title company, and many of my out-of-state buyers sign remotely.</p>
+      <p>Your checkmarks save on this device, so come back to the list as you go.</p>
+      <p class="small">Sources: <a href="https://www.txdmv.gov/motorists/new-to-texas">TxDMV: New to Texas</a> · <a href="https://www.dps.texas.gov/section/driver-license/moving-texas">Texas DPS: Moving to Texas</a></p>
+    </div>
+  </div>
+</section>
+<style>
+  .yr { font: 600 13px var(--sans); color: var(--muted); margin-left: 6px; white-space: nowrap; }
+  .villages .card { display: grid; gap: 10px; align-content: start; }
+  .take { background: var(--pale); border-radius: 10px; padding: 10px 12px; color: var(--ink) !important; }
+  .rulebox { margin-top: 24px; padding: 16px 20px; border-radius: 12px; background: var(--emerald); color: #eef4f0; max-width: 780px; }
+  .rulebox strong { color: #f3dc95; }
+  .prog { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; }
+  .bar { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold-grad); transition: width .3s; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .steps label { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; cursor: pointer; }
+  .steps input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--emerald); }
+  .steps small { display: block; color: var(--muted); font-size: 14px; }
+  .steps label:has(input:checked) { background: var(--pale); }
+</style>
+<script>
+  const KEY = 'wg-steps';
+  let done: Record<string, boolean> = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('#steps input')];
+  const pc = document.getElementById('pc')!, pb = document.getElementById('pb')!;
+  const prog = () => { const n = boxes.filter((b) => b.checked).length; pc.textContent = `${n} of ${boxes.length} done`; pb.style.width = (n / boxes.length) * 100 + '%'; };
+  boxes.forEach((b) => {
+    b.checked = !!done[b.dataset.i!];
+    b.addEventListener('change', () => { done[b.dataset.i!] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {} prog(); });
+  });
+  prog();
+</script>

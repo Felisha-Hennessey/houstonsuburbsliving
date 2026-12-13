@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { towns } from '../data/neighborhoods';
+// When IDX is set up, paste the brokerage/HAR widget code into the #idx box below.
+---
+<Base title="Search Homes for Sale North of Houston" description="Search homes for sale in The Woodlands, Magnolia, Montgomery and Conroe with Realtor Felisha Hennessey.">
+  <section class="band dark">
+    <div class="wrap">
+      <p class="eyebrow">Homes for sale</p>
+      <h1>Search Homes North of Houston</h1>
+      <p class="lede" style="color:#dbe9e2">Browse every home on the market, or let me do the searching and send you the ones that fit, with zoned schools and total tax rates.</p>
+      <div class="btn-row">
+        <a class="btn" href={site.links.har}>Search on HAR.com</a>
+        <a class="btn ghost" style="color:#fff" href="/contact/">Send me a custom search</a>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="idx">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2>Start with a town</h2>
+      <div class="grid">
+        {towns.map((t) => (
+          <a class="card" href={site.links.har}>
+            <h3>Homes in {t.name}</h3>
+            <p>{t.short}</p>
+            <span class="more">See listings on HAR.com →</span>
+          </a>
+        ))}
+      </div>
+      <p class="small" style="margin-top:20px">Listings are provided through HAR.com. Want new listings and price drops sent to you automatically? <a href="/contact/">Tell me what you’re looking for</a>.</p>
+    </div>
+  </section>
+</Base>

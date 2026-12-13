@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import { videos } from '../data/videos';
+import { videoLd } from '../data/schema';
+import { site } from '../data/site';
+---
+<Base title="Video Tours: Model Homes and Neighborhoods North of Houston" description="Model home tours and honest pros and cons of The Woodlands, Magnolia, Montgomery and Conroe from Felisha Hennessey’s YouTube channel, Living in the Houston Suburbs." jsonLd={videos.slice(0, 12).map(videoLd)}>
+  <section class="band dark">
+    <div class="wrap">
+      <p class="eyebrow">Living in the Houston Suburbs</p>
+      <h1>Watch Before You Visit</h1>
+      <p class="lede" style="color:#dbe9e2">Model home tours, village breakdowns and the honest pros and cons nobody prints in the brochure. New videos every Saturday.</p>
+      <a class="btn" href={site.links.youtubeSubscribe}>Subscribe on YouTube</a>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap grid">{videos.map((v) => <Video video={v} />)}</div>
+  </section>
+</Base>

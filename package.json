@@ -1,0 +1,15 @@
+{
+  "name": "houstonsuburbsliving",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "sync-videos": "node scripts/sync-videos.mjs",
+    "build": "node scripts/sync-videos.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  }
+}

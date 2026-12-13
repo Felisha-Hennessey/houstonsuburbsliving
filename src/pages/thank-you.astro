@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Thank you" noindex>
+  <section class="band">
+    <div class="wrap" style="max-width:760px;text-align:center">
+      <div class="rule" style="margin:0 auto 22px"></div>
+      <h1>Got it, thank you!</h1>
+      <p class="lede" style="margin:0 auto 28px">I’ll be in touch personally, usually the same day. While you wait, get a head start with my video tours.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn" href="/videos/">Watch the tours</a>
+        <a class="btn ghost" href={site.links.youtubeSubscribe}>Subscribe on YouTube</a>
+      </div>
+    </div>
+  </section>
+</Base>
